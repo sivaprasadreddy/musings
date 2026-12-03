@@ -3,7 +3,7 @@
 # JRE 25 to run. Multi-stage keeps the runtime image at ~250 MB.
 
 # ---- Build stage ----------------------------------------------------------
-FROM maven:3.10.0-eclipse-temurin-25 AS build
+FROM maven:3.10.2-eclipse-temurin-25 AS build
 WORKDIR /app
 
 # Copy the POM first so dependency downloads are cached independently of source.
