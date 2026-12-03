@@ -45,15 +45,15 @@ run = 'docker push $DOCKER_IMAGE_NAME:latest'
 [tasks."build_image:amd64"]
 description = "Build and publish the AMD64 OCI image"
 run = [
-    "./mvnw package spring-boot:build-image -DskipTests -DdockerImageName={{vars.DOCKER_IMAGE_NAME}}:latest-amd64 -Dspring-boot.build-image.imagePlatform=linux/amd64",
-    "docker push {{vars.DOCKER_IMAGE_NAME}}:latest-amd64",
+    "./mvnw package spring-boot:build-image -DskipTests -DdockerImageName=$DOCKER_IMAGE_NAME:latest-amd64 -Dspring-boot.build-image.imagePlatform=linux/amd64",
+    "docker push $DOCKER_IMAGE_NAME:latest-amd64",
 ]
 
 [tasks."build_image:arm64"]
 description = "Build and publish the ARM64 OCI image"
 run = [
-    "./mvnw -pl feedbackhub package spring-boot:build-image -DskipTests -DdockerImageName={{vars.DOCKER_IMAGE_NAME}}:latest-arm64 -Dspring-boot.build-image.imagePlatform=linux/arm64",
-    "docker push {{vars.DOCKER_IMAGE_NAME}}:latest-arm64",
+    "./mvnw -pl feedbackhub package spring-boot:build-image -DskipTests -DdockerImageName=$DOCKER_IMAGE_NAME:latest-arm64 -Dspring-boot.build-image.imagePlatform=linux/arm64",
+    "docker push $DOCKER_IMAGE_NAME:latest-arm64",
 ]
 
 [tasks.push_multiarch_image]
@@ -63,8 +63,8 @@ description = "Build and publish the multi-arch OCI image"
 run = [
     { task = "build_image:amd64" },
     { task = "build_image:arm64" },
-    "docker manifest create {{vars.DOCKER_IMAGE_NAME}}:latest --amend {{vars.DOCKER_IMAGE_NAME}}:latest-amd64 --amend {{vars.DOCKER_IMAGE_NAME}}:latest-arm64",
-    "docker manifest push {{vars.DOCKER_IMAGE_NAME}}:latest",
+    "docker manifest create $DOCKER_IMAGE_NAME:latest --amend $DOCKER_IMAGE_NAME:latest-amd64 --amend $DOCKER_IMAGE_NAME:latest-arm64",
+    "docker manifest push $DOCKER_IMAGE_NAME:latest",
 ]
 
 [tasks.start]
