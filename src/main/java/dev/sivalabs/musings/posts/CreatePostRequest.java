@@ -3,7 +3,7 @@ package dev.sivalabs.musings.posts;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
-public record CreatePostRequest(
+record CreatePostRequest(
         @NotBlank(message = "Enter a title") @Size(max = 200, message = "Title must be at most 200 characters")
         String title,
 

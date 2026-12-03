@@ -11,9 +11,7 @@ on:
       - "*.md"
       - ".gitignore"
       - ".gitattributes"
-      - ".sdkmanrc"
       - "README.md"
-      - "LICENSE"
       - "renovate.json"
       - "docs/**"
 

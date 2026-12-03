@@ -4,7 +4,20 @@ A web app to share what's on your mind.
 ## Prerequisites
 * JDK 25
 * Docker and Docker Compose
-* Your favourite IDE (Recommended: [IntelliJ IDEA](https://www.jetbrains.com/idea/))
+
+## Tech Stack
+
+| Concern | Technology |
+|---|---|
+| Language  | Java 25 |
+| Framework | Spring Boot (Spring MVC), Spring Modulith |
+| Views | Thymeleaf, HTMX |
+| UI | Tailwind CSS, Font Awesome  |
+| Security | Spring Security |
+| Persistence | PostgreSQL, Spring Data JPA (Hibernate), Flyway migrations |
+| Ops | Spring Boot Actuator, Docker / Docker Compose |
+| Testing | JUnit, Testcontainers, Spring Modulith verification, ArchUnit / Taikai |
+| Build | Maven |
 
 ## Using mise
 [mise](https://mise.jdx.dev/) can install the required SDKs (Java, Maven) and run tasks defined in `mise.toml`.

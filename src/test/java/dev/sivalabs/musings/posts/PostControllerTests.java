@@ -139,7 +139,7 @@ class PostControllerTests extends BaseIT {
                         "posts",
                         value -> assertThat(((PagedResult<?>) value).data()).hasSize(10));
         assertThat(postService.findLatest(1).data())
-                .extracting(PostVM::id)
+                .extracting(PostDto::id)
                 .containsExactly(24L, 25L, 23L, 22L, 21L, 20L, 19L, 18L, 17L, 16L);
         assertThat(home.getResponse().getContentAsString()).contains("hx-get=\"/posts?page=2\"");
 
@@ -149,12 +149,12 @@ class PostControllerTests extends BaseIT {
                 .contains("hx-get=\"/posts?page=3\"", "Post 15", "Post 6")
                 .doesNotContain("<html", "Post a message", "Post 16", "Post 5</h3>");
         assertThat(postService.findLatest(2).data())
-                .extracting(PostVM::id)
+                .extracting(PostDto::id)
                 .containsExactly(15L, 14L, 13L, 12L, 11L, 10L, 9L, 8L, 7L, 6L);
 
         var last = mvc.get().uri("/posts").param("page", "3").exchange();
         assertThat(last).hasStatusOk();
-        assertThat(postService.findLatest(3).data()).extracting(PostVM::id).containsExactly(5L, 4L, 3L, 2L, 1L);
+        assertThat(postService.findLatest(3).data()).extracting(PostDto::id).containsExactly(5L, 4L, 3L, 2L, 1L);
         assertThat(last.getResponse().getContentAsString())
                 .contains("Post 5", "Post 1")
                 .doesNotContain("Load more");
@@ -163,7 +163,7 @@ class PostControllerTests extends BaseIT {
     @Test
     void shouldSortByCreationTimeBeforeId() {
         assertThat(postService.findLatest(1).data())
-                .extracting(PostVM::title)
+                .extracting(PostDto::title)
                 .startsWith("Post 24", "Post 25", "Post 23");
     }
 

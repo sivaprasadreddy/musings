@@ -22,5 +22,5 @@ export default defineRailway(() => {
         },
     });
 
-    return project("musings-prod", { resources: [app, db] });
+    return project("musings", { resources: [app, db] });
 });

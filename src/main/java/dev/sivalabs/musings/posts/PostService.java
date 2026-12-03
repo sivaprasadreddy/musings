@@ -24,7 +24,7 @@ class PostService {
     }
 
     @Transactional(readOnly = true)
-    public PagedResult<PostVM> findLatest(int page) {
+    public PagedResult<PostDto> findLatest(int page) {
         PageRequest pageable = PageRequest.of(page - 1, properties.feedPageSize());
         return PagedResult.from(postRepository.findLatest(pageable));
     }
