@@ -52,7 +52,7 @@ run = [
 [tasks."build_image:arm64"]
 description = "Build and publish the ARM64 OCI image"
 run = [
-    "./mvnw -pl feedbackhub package spring-boot:build-image -DskipTests -DdockerImageName=$DOCKER_IMAGE_NAME:latest-arm64 -Dspring-boot.build-image.imagePlatform=linux/arm64",
+    "./mvnw package spring-boot:build-image -DskipTests -DdockerImageName=$DOCKER_IMAGE_NAME:latest-arm64 -Dspring-boot.build-image.imagePlatform=linux/arm64",
     "docker push $DOCKER_IMAGE_NAME:latest-arm64",
 ]
 
