@@ -15,7 +15,6 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <java.version>25</java.version>
-        <font_awesome.version>7.3.0</font_awesome.version>
         <htmx.org.version>4.0.2</htmx.org.version>
         <htmx-spring-boot-thymeleaf.version>6.0.1</htmx-spring-boot-thymeleaf.version>
         <shadleaf-spring-boot-starter.version>1.2.0</shadleaf-spring-boot-starter.version>
@@ -85,21 +84,16 @@
             <artifactId>webjars-locator-lite</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.webjars</groupId>
-            <artifactId>font-awesome</artifactId>
-            <version>${font_awesome.version}</version>
-        </dependency>
-        <dependency>
             <groupId>org.webjars.npm</groupId>
             <artifactId>htmx.org</artifactId>
             <version>${htmx.org.version}</version>
         </dependency>
+        <!-- Dev dependencies -->
         <dependency>
             <groupId>com.julien-dubois.bootui</groupId>
             <artifactId>bootui-spring-boot-starter</artifactId>
             <version>${bootui.version}</version>
         </dependency>
-        <!-- Dev dependencies -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-devtools</artifactId>

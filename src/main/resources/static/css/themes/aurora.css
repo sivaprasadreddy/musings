@@ -127,17 +127,3 @@
     background-image: var(--aurora-gradient);
     color: #ffffff;
 }
-
-/* The KPI cards on the analytics page: our own .kpi-grid class, with Shadleaf's .card hook inside it. */
-.kpi-grid > .card {
-    position: relative;
-    overflow: hidden;
-}
-
-.kpi-grid > .card::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 3px;
-    background-image: var(--aurora-gradient);
-}

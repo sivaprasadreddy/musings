@@ -17,8 +17,8 @@
 <sl:skip-link/>
 <sl:site-header>
     <sl:button as="a" th:href="@{/}" variant="ghost">
-        <sl:slot name="icon-start"><span class="app-logo"><sl:icon name="life-buoy"/></span></sl:slot>
-        <strong th:text="#{app.name}">Musings</strong>
+        <sl:slot name="icon-start"><span class="app-logo"><sl:icon name="messages-circle" size="32"/></span></sl:slot>
+        <strong class="app-name" th:text="#{app.name}">Musings</strong>
     </sl:button>
     <sl:slot name="end">
         <sl:theme-toggle/>

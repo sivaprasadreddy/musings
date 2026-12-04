@@ -65,3 +65,18 @@
     padding-block: 2rem;
     padding-inline: 1rem;
 }
+
+.app-name {
+    font-size: 1.375rem;
+}
+
+/* Make the header user-menu avatar stand out from the header background. */
+.user-menu-trigger .user-menu-avatar {
+    box-shadow: 0 0 0 2px var(--foreground);
+}
+
+.user-menu-avatar .avatar-fallback {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    font-weight: 600;
+}
