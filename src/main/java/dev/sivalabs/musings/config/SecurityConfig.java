@@ -1,6 +1,10 @@
 package dev.sivalabs.musings.config;
 
 import dev.sivalabs.musings.users.Role;
+import dev.sivalabs.musings.users.SecurityUser;
+import io.github.wimdeblauwe.shadleaf.security.CurrentUserResolver;
+import io.github.wimdeblauwe.shadleaf.security.DefaultCurrentUserResolver;
+import io.github.wimdeblauwe.shadleaf.security.ShadleafUser;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.access.hierarchicalroles.RoleHierarchy;
@@ -30,5 +34,13 @@ class SecurityConfig {
     @Bean
     RoleHierarchy roleHierarchy() {
         return RoleHierarchyImpl.fromHierarchy("%s > %s".formatted(Role.ROLE_ADMIN.name(), Role.ROLE_USER.name()));
+    }
+
+    @Bean
+    CurrentUserResolver currentUserResolver() {
+        CurrentUserResolver fallback = new DefaultCurrentUserResolver();
+        return authentication -> authentication.getPrincipal() instanceof SecurityUser user
+                ? ShadleafUser.of(user.getName(), user.getUsername(), user.getUsername(), null)
+                : fallback.resolve(authentication);
     }
 }

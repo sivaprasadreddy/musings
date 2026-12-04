@@ -51,7 +51,7 @@ class UserLoginTests extends BaseIT {
         var result = mvc.get().uri("/login").exchange();
         assertThat(result).hasStatusOk().hasViewName("login");
         assertThat(result.getResponse().getContentAsString())
-                .contains("Welcome back", "name=\"username\"", "name=\"password\"", "name=\"_csrf\"")
+                .contains("Welcome to Musings", "name=\"username\"", "name=\"password\"", "name=\"_csrf\"")
                 .doesNotContain("Invalid email or password.");
     }
 
@@ -73,7 +73,7 @@ class UserLoginTests extends BaseIT {
                 .session((MockHttpSession) result.getRequest().getSession())
                 .exchange();
         assertThat(home).hasStatusOk();
-        assertThat(home.getResponse().getContentAsString()).contains("Login Tester", "Post a message", "Logout");
+        assertThat(home.getResponse().getContentAsString()).contains("Login Tester", "Post a message", "Sign out");
     }
 
     @Test

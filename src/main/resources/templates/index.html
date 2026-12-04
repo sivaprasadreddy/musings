@@ -1,39 +1,45 @@
-<!DOCTYPE html>
-<html lang="en"
-      xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{layout}">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sl="https://shadleaf.dev/sl"
+      th:replace="~{layout :: layout('Home', ~{::#page-content})}">
 <body>
-<div layout:fragment="content">
-    <div class="mx-auto max-w-5xl space-y-8">
-        <section sec:authorize="isAuthenticated()" class="rounded-lg bg-white p-6 shadow-sm border border-gray-200" aria-labelledby="new-post-heading">
-            <h1 id="new-post-heading" class="text-xl font-semibold text-gray-900">Post a message</h1>
-            <form method="post" th:action="@{/posts}" th:object="${postForm}" class="mt-4 space-y-4">
-                <div>
-                    <label for="title" class="block text-sm font-medium text-gray-700">Title</label>
-                    <input type="text" th:field="*{title}" required maxlength="200"
-                           class="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2"/>
-                    <p th:if="${#fields.hasErrors('title')}" th:errors="*{title}" class="mt-1 text-sm text-red-600"></p>
-                </div>
-                <div>
-                    <label for="content" class="block text-sm font-medium text-gray-700">Content</label>
-                    <textarea th:field="*{content}" required maxlength="10000" rows="4"
-                              class="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2"></textarea>
-                    <p th:if="${#fields.hasErrors('content')}" th:errors="*{content}" class="mt-1 text-sm text-red-600"></p>
-                </div>
-                <button type="submit" class="rounded-md bg-gray-800 px-5 py-2 text-sm font-medium text-white hover:bg-gray-700">Post message</button>
-            </form>
-        </section>
-        <section aria-labelledby="posts-heading">
-            <h2 id="posts-heading" class="mb-4 text-xl font-semibold text-gray-900">Latest messages</h2>
-            <p th:if="${posts.data.isEmpty()}" class="rounded-lg bg-white p-6 text-gray-500 border border-gray-200">No messages yet. Share the first one!</p>
-            <div id="post-feed" class="space-y-4">
-                <th:block th:replace="~{posts/feed :: feed}"></th:block>
-            </div>
-        </section>
-    </div>
+<div id="page-content" class="home-page">
+    <sl:card th:if="${#slUser.signedIn}" aria-labelledby="new-post-heading">
+        <sl:card-header>
+            <sl:card-title level="1" id="new-post-heading">Post a message</sl:card-title>
+        </sl:card-header>
+        <sl:card-content>
+            <sl:form th:object="${postForm}" th:action="@{/posts}" method="post">
+                <sl:field-group>
+                    <sl:field th:field="*{title}">
+                        <sl:field-label>Title</sl:field-label>
+                        <sl:input required maxlength="200"/>
+                        <sl:field-error/>
+                    </sl:field>
+                    <sl:field th:field="*{content}">
+                        <sl:field-label>Content</sl:field-label>
+                        <sl:textarea required maxlength="10000" rows="4"/>
+                        <sl:field-error/>
+                    </sl:field>
+                    <sl:field orientation="horizontal">
+                        <sl:button type="submit">Post message</sl:button>
+                    </sl:field>
+                </sl:field-group>
+            </sl:form>
+        </sl:card-content>
+    </sl:card>
+    <section aria-labelledby="posts-heading">
+        <h2 id="posts-heading">Latest messages</h2>
+        <sl:empty th:if="${posts.data.isEmpty()}">
+            <sl:empty-header>
+                <sl:empty-media variant="icon"><sl:icon name="message-square"/></sl:empty-media>
+                <sl:empty-title>No messages yet</sl:empty-title>
+                <sl:empty-description>Share the first one!</sl:empty-description>
+            </sl:empty-header>
+        </sl:empty>
+        <div id="post-feed" class="post-feed">
+            <th:block th:replace="~{posts/feed :: feed}"></th:block>
+        </div>
+    </section>
 </div>
 </body>
 </html>
