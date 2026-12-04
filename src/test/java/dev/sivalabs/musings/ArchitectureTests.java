@@ -14,8 +14,8 @@ import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 
 @Order(1)
-class TaikaiTests {
-    private static final String BASE_PACKAGE = TaikaiTests.class.getPackageName();
+class ArchitectureTests {
+    private static final String BASE_PACKAGE = ArchitectureTests.class.getPackageName();
 
     @Test
     void shouldFulfillConstraints() {
@@ -26,10 +26,10 @@ class TaikaiTests {
                         .utilityClassesShouldBeFinalAndHavePrivateConstructor()
                         .imports(ImportsConfigurer::shouldHaveNoCycles)
                         .naming(naming -> naming.fieldsShouldNotMatch(".*(List|Set|Map)$")
-                                .constantsShouldFollowConventions()
+                                .constantsShouldFollowConventions(List.of("log"))
                                 .interfacesShouldNotHavePrefixI()))
                 .logging(logging ->
-                        logging.loggersShouldFollowConventions(Logger.class, "LOG", List.of(PRIVATE, STATIC, FINAL)))
+                        logging.loggersShouldFollowConventions(Logger.class, "log", List.of(PRIVATE, STATIC, FINAL)))
                 .test(test ->
                         test.junit(junit -> junit.classesShouldBePackagePrivate(ClassCriteria.nameMatching(".*Test(s)"))
                                 .classesShouldNotBeAnnotatedWithDisabled()

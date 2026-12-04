@@ -1,6 +1,5 @@
 package dev.sivalabs.musings.config;
 
-import java.util.HashMap;
 import java.util.Map;
 import org.flywaydb.core.Flyway;
 import org.slf4j.Logger;
@@ -14,12 +13,11 @@ import org.springframework.core.env.Environment;
 @Configuration
 @Profile("local")
 class FlywayConfig {
-    private static final Logger LOG = LoggerFactory.getLogger(FlywayConfig.class);
+    private static final Logger log = LoggerFactory.getLogger(FlywayConfig.class);
 
     @Bean
     public FlywayMigrationStrategy flywayMigrationStrategy(Environment env) {
-        Map<String, String> overrides = new HashMap<>();
-        overrides.put("flyway.cleanDisabled", "false");
+        var overrides = Map.of("flyway.cleanDisabled", "false");
         return flywayOld -> {
             final Flyway flyway = Flyway.configure()
                     .configuration(flywayOld.getConfiguration())
@@ -28,8 +26,8 @@ class FlywayConfig {
             try {
                 flyway.migrate();
             } catch (Exception e) {
-                LOG.error("Flyway migration failed", e);
-                LOG.warn(
+                log.error("Flyway migration failed", e);
+                log.warn(
                         "Application is running in 'local' profile. Cleaning up database and applying migrations again");
                 flyway.clean();
                 flyway.migrate();
