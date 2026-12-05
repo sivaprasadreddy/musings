@@ -2,6 +2,7 @@ package dev.sivalabs.musings.posts;
 
 import dev.sivalabs.musings.ApplicationProperties;
 import dev.sivalabs.musings.shared.PagedResult;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,6 +27,7 @@ class PostService {
     @Transactional(readOnly = true)
     public PagedResult<PostDto> findLatest(int page) {
         PageRequest pageable = PageRequest.of(page - 1, properties.feedPageSize());
-        return PagedResult.from(postRepository.findLatest(pageable));
+        var posts = postRepository.findLatest(pageable.getPageSize(), pageable.getOffset());
+        return PagedResult.from(new PageImpl<>(posts, pageable, postRepository.countLatest()));
     }
 }

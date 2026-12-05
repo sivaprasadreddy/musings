@@ -1,22 +1,14 @@
 package dev.sivalabs.musings.shared;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.EntityListeners;
-import jakarta.persistence.MappedSuperclass;
-import jakarta.persistence.Version;
 import java.time.Instant;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+import org.springframework.data.annotation.Version;
 
-@MappedSuperclass
-@EntityListeners(AuditingEntityListener.class)
 public abstract class BaseEntity {
-    @Column(name = "created_at")
     @CreatedDate
     protected Instant createdAt;
 
-    @Column(name = "updated_at")
     @LastModifiedDate
     protected Instant updatedAt;
 

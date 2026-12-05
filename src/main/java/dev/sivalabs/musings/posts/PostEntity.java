@@ -1,25 +1,20 @@
 package dev.sivalabs.musings.posts;
 
 import dev.sivalabs.musings.shared.BaseEntity;
-import jakarta.persistence.*;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.PersistenceCreator;
+import org.springframework.data.relational.core.mapping.Table;
 
-@Entity
-@Table(name = "posts")
+@Table("posts")
 class PostEntity extends BaseEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "post_id_generator")
-    @SequenceGenerator(name = "post_id_generator", sequenceName = "post_id_seq")
     private Long id;
 
-    @Column(name = "title", nullable = false, length = 200)
     private String title;
-
-    @Column(name = "content", nullable = false, columnDefinition = "text")
     private String content;
-
-    @Column(name = "author_id", nullable = false)
     private Long authorId;
 
+    @PersistenceCreator
     protected PostEntity() {}
 
     public PostEntity(String title, String content, Long authorId) {

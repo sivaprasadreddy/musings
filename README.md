@@ -14,7 +14,7 @@ A web app to share what's on your mind.
 | Views | Thymeleaf, HTMX |
 | UI | Tailwind CSS, Font Awesome  |
 | Security | Spring Security |
-| Persistence | PostgreSQL, Spring Data JPA (Hibernate), Flyway migrations |
+| Persistence | PostgreSQL, Spring Data JDBC, Flyway migrations |
 | Ops | Spring Boot Actuator, Docker / Docker Compose |
 | Testing | JUnit, Testcontainers, Spring Modulith verification, ArchUnit / Taikai |
 | Build | Maven |

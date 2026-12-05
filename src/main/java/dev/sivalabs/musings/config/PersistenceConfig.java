@@ -6,10 +6,10 @@ import org.jspecify.annotations.NonNull;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.domain.AuditorAware;
-import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
+import org.springframework.data.jdbc.repository.config.EnableJdbcAuditing;
 
 @Configuration
-@EnableJpaAuditing
+@EnableJdbcAuditing
 public class PersistenceConfig {
 
     @Bean
